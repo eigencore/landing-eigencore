@@ -1,0 +1,67 @@
+---
+import Container from "./ui/Container.astro";
+import SectionHeading from "./SectionHeading.astro";
+import PixelSprite from "./PixelSprite.astro";
+import { sprites } from "../lib/sprites";
+
+const services = [
+  {
+    sprite: "robot",
+    title: "Agentic & LLM applications",
+    body: "Support, collections, and sales agents that hold real conversations at scale — with the orchestration and guardrails to run them safely in production.",
+  },
+  {
+    sprite: "chart",
+    title: "Machine learning & prediction",
+    body: "Risk scoring, forecasting, and predictive models built on your data — driving decisions, not just dashboards.",
+  },
+  {
+    sprite: "layers",
+    title: "Data & unstructured pipelines",
+    body: "We turn messy documents, transcripts, and events into clean, queryable data your systems and models can actually use.",
+  },
+  {
+    sprite: "chip",
+    title: "Custom models, your way",
+    body: "When off-the-shelf isn't enough, we fine-tune, host, and operate models of your own — on your cloud or on‑prem, fully under your control.",
+  },
+] as const;
+---
+
+<section id="technology" class="relative overflow-hidden border-b border-border">
+  <!-- sparkles decorativos -->
+  <PixelSprite
+    rows={sprites.spark}
+    class="animate-twinkle absolute left-[8%] top-24 w-4"
+  />
+  <PixelSprite
+    rows={sprites.spark}
+    class="animate-twinkle absolute bottom-28 right-[9%] w-3"
+  />
+
+  <Container class="py-24 md:py-32">
+    <SectionHeading
+      eyebrow="What we do"
+      title="From a quick LLM feature to models of your own"
+      subtitle="Most teams can wire up an API. We go further when you need to — training, hosting, and running models in production — while keeping the simple things simple."
+    />
+
+    <div class="mt-16 grid gap-4 md:grid-cols-2">
+      {
+        services.map((s) => (
+          <div
+            data-reveal
+            class="group flex flex-col gap-5 rounded-sharp border border-border bg-surface/50 p-8 backdrop-blur-sm transition-colors duration-200 hover:border-accent/50"
+          >
+            <PixelSprite
+              rows={sprites[s.sprite]}
+              class="w-12 transition-transform duration-200 group-hover:-translate-y-1"
+            />
+            <h3 class="font-display text-xl font-bold text-ink">{s.title}</h3>
+            <p class="text-ink-dim">{s.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

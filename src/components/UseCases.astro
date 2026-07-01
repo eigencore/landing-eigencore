@@ -1,0 +1,188 @@
+---
+import Container from "./ui/Container.astro";
+import SectionHeading from "./SectionHeading.astro";
+import Button from "./ui/Button.astro";
+import { Icon } from "astro-icon/components";
+import { site } from "../config/site";
+
+// Casos reales por dominio. `client` es opcional (se muestra como etiqueta).
+// NOTA: la cifra de ventas medtech (30%) es placeholder — reemplazar por dato real.
+const tabs = [
+  {
+    id: "support",
+    icon: "pixelarticons:headset",
+    label: "Support",
+    client: "Cashea",
+    headline: "Always-on support your customers actually like.",
+    metrics: [
+      {
+        stat: "500K+ conversations / month",
+        body: "Support agents handling real volume across channels, without dropping quality.",
+      },
+      {
+        stat: "90% average CSAT",
+        body: "Fast, accurate, human-sounding answers — with escalation when it matters.",
+      },
+    ],
+  },
+  {
+    id: "collections",
+    icon: "pixelarticons:coin",
+    label: "Collections",
+    client: "Cashea",
+    headline: "Collect more — without the awkward calls.",
+    metrics: [
+      {
+        stat: "Higher recovery rates",
+        body: "Tone-aware agents that remind, negotiate, and follow up — compliantly, at scale.",
+      },
+      {
+        stat: "24/7 outreach",
+        body: "No queues and no missed windows — every account contacted on time.",
+      },
+    ],
+  },
+  {
+    id: "data",
+    icon: "pixelarticons:sync",
+    label: "Recruiting & Data",
+    client: "Stand8",
+    headline: "From inbox chaos to hires.",
+    metrics: [
+      {
+        stat: "25% more placements",
+        body: "Pipelines that parse résumés and sync straight into your ATS (Bullhorn & others).",
+      },
+      {
+        stat: "Unstructured → structured",
+        body: "Documents, emails, and transcripts turned into clean, usable data.",
+      },
+    ],
+  },
+  {
+    id: "sales",
+    icon: "pixelarticons:trending-up",
+    label: "Sales",
+    client: "Getinge",
+    headline: "Faster follow-up, more revenue.",
+    metrics: [
+      {
+        stat: "30% sales uplift",
+        body: "Medtech providers closing more with AI-assisted outreach and follow-up.",
+      },
+      {
+        stat: "Instant lead response",
+        body: "Every inbound engaged in seconds — any hour, in any language.",
+      },
+    ],
+  },
+  {
+    id: "risk",
+    icon: "pixelarticons:shield",
+    label: "Risk & ML",
+    client: "Cashea",
+    headline: "Decisions backed by models, not hunches.",
+    metrics: [
+      {
+        stat: "Custom risk & scoring",
+        body: "Models trained on your data to price, approve, and flag in real time.",
+      },
+      {
+        stat: "Forecasting that holds up",
+        body: "Demand, churn, and revenue predictions your team can actually act on.",
+      },
+    ],
+  },
+];
+---
+
+<section id="use-cases" class="border-b border-border">
+  <Container class="py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Work"
+      title="What we've shipped"
+      subtitle="Real problems, solved in production — across support, collections, hiring, sales, and risk."
+    />
+
+    <div data-usecases data-reveal class="mx-auto mt-14 max-w-4xl">
+      <!-- tab buttons -->
+      <div role="tablist" class="flex flex-wrap gap-2">
+        {
+          tabs.map((t, i) => (
+            <button
+              role="tab"
+              data-tab={t.id}
+              aria-selected={i === 0 ? "true" : "false"}
+              class="inline-flex items-center gap-2 rounded-sharp border border-border bg-surface px-4 py-2.5 text-sm text-ink-dim transition-colors duration-150 hover:text-ink aria-selected:border-ink aria-selected:bg-ink aria-selected:text-base"
+            >
+              <Icon name={t.icon} class="size-4" />
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- panels -->
+      <div
+        class="mt-6 rounded-sharp border border-border bg-surface/50 p-8 backdrop-blur-sm md:p-12"
+      >
+        {
+          tabs.map((t, i) => (
+            <div
+              role="tabpanel"
+              data-panel={t.id}
+              hidden={i !== 0}
+              class="grid gap-10 md:grid-cols-2"
+            >
+              <div class="flex flex-col justify-between gap-8">
+                <div>
+                  {t.client && (
+                    <span class="mb-4 inline-block font-mono text-xs uppercase tracking-widest text-accent-soft">
+                      with {t.client}
+                    </span>
+                  )}
+                  <h3 class="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                    {t.headline}
+                  </h3>
+                </div>
+                <Button href={site.calendly} variant="secondary" class="w-fit">
+                  Start a project →
+                </Button>
+              </div>
+              <div class="flex flex-col divide-y divide-border">
+                {t.metrics.map((m) => (
+                  <div class="py-5 first:pt-0 last:pb-0">
+                    <div class="font-display text-xl font-bold text-ink">
+                      {m.stat}
+                    </div>
+                    <p class="mt-1 text-ink-dim">{m.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-usecases]")
+    .forEach((root) => {
+      const btns = root.querySelectorAll<HTMLButtonElement>("[data-tab]");
+      const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.tab;
+          btns.forEach((b) =>
+            b.setAttribute("aria-selected", String(b.dataset.tab === id)),
+          );
+          panels.forEach((p) => {
+            p.hidden = p.dataset.panel !== id;
+          });
+        });
+      });
+    });
+</script>

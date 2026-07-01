@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (no external requests) */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/hanken-grotesk";
+
+/*
+  ============================================================
+  EigenCore — DESIGN TOKENS
+  Único lugar para colores, fuentes y radios.
+  Cambia aquí y se propaga a toda la página (nombres SEMÁNTICOS, no por color:
+  swap de paleta = editar solo este bloque).
+  Estos tokens generan utilidades Tailwind (bg-accent, text-ink, etc.) y la
+  animación PixelField los lee en runtime desde estas mismas variables.
+  ============================================================
+  Dirección: tema OSCURO. Fondo negro con cuadros pixel de fondo global,
+  tipografía elegante (serif display), acentos azules.
+*/
+@theme {
+  /* --- Superficies --- */
+  --color-base: #000000; /* fondo de página (negro, como el CTA que gustó) */
+  --color-surface: #0e1117;
+  --color-surface-2: #171b22;
+  --color-border: #262b34;
+
+  /* --- Texto --- */
+  --color-ink: #edeff3; /* texto principal (claro) */
+  --color-ink-dim: #8b93a1; /* texto atenuado */
+
+  /* --- Acentos --- */
+  --color-accent: #4a70a9; /* azul medio — primario */
+  --color-accent-soft: #8fabd4; /* azul claro — pop sobre negro */
+  --color-accent-deep: #34527d; /* azul oscuro derivado */
+
+  /* --- Tipografía --- */
+  /* display = Space Grotesk; sans = Hanken Grotesk (cuerpo);
+     "mono" reasignado al cuerpo (se eliminó el monospace por pedido). */
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Radios sharp --- */
+  --radius-sharp: 2px;
+  --radius-pixel: 0px;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Idle animations para sprites pixel (mascota, sparkles). */
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@utility animate-bob {
+  animation: bob 3s ease-in-out infinite;
+}
+@utility animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob,
+  .animate-twinkle {
+    animation: none;
+  }
+}
+
+/* Grid geométrico sutil reutilizable (opcional) */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/*
+  Reveal-on-scroll (progressive enhancement).
+  El estado oculto solo aplica si el JS cargó (html.js) — sin JS, todo visible.
+*/
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Líneas SVG que se dibujan (usan pathLength="1" en el markup). */
+.js [data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-draw] {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Lenis (scroll suave) — CSS recomendado */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

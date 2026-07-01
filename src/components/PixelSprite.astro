@@ -1,0 +1,47 @@
+---
+/**
+ * Renderiza un sprite pixel-art (mapa de bits) como SVG nítido.
+ * Los colores salen de los tokens de global.css (var(--color-*)), así que
+ * cambian con la paleta. Escala con clases de ancho (ej. class="w-20").
+ */
+interface Props {
+  rows: readonly string[];
+  palette?: Record<string, string>; // char -> nombre de token de color
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  rows,
+  palette = { a: "accent", s: "accent-soft", d: "accent-deep", k: "ink", b: "base" },
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const h = rows.length;
+const w = Math.max(...rows.map((r) => r.length));
+
+const cells: { x: number; y: number; fill: string }[] = [];
+rows.forEach((row, y) => {
+  for (let x = 0; x < row.length; x++) {
+    const token = palette[row[x]];
+    if (!token) continue; // "." o espacio => transparente
+    cells.push({ x, y, fill: `var(--color-${token})` });
+  }
+});
+---
+
+<svg
+  {...rest}
+  viewBox={`0 0 ${w} ${h}`}
+  class:list={["block h-auto", className]}
+  shape-rendering="crispEdges"
+  fill="none"
+  aria-hidden="true"
+>
+  {
+    cells.map((c) => (
+      <rect x={c.x} y={c.y} width="1" height="1" fill={c.fill} />
+    ))
+  }
+</svg>

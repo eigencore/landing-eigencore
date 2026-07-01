@@ -1,0 +1,45 @@
+---
+import Container from "./ui/Container.astro";
+import { site } from "../config/site";
+---
+
+<section id="cta" class="border-b border-border">
+  <Container class="py-24 md:py-32">
+    <div
+      data-reveal
+      class="relative overflow-hidden rounded-sharp border border-accent/40 bg-surface/50 px-6 py-20 text-center backdrop-blur-sm shadow-[8px_8px_0_0_var(--color-accent-deep)]"
+    >
+      <!-- corner ticks -->
+      <span class="absolute left-3 top-3 size-2 bg-accent"></span>
+      <span class="absolute right-3 top-3 size-2 bg-accent-soft"></span>
+      <span class="absolute bottom-3 left-3 size-2 bg-accent-soft"></span>
+      <span class="absolute bottom-3 right-3 size-2 bg-accent"></span>
+
+      <div class="relative mx-auto flex max-w-2xl flex-col items-center gap-6">
+        <h2
+          class="font-display text-4xl font-bold tracking-tight text-ink md:text-6xl"
+        >
+          Ready to put AI to work?
+        </h2>
+        <p class="text-lg text-ink-dim">
+          Let's map the highest-impact agentic workflows for your business — and
+          ship them.
+        </p>
+        <div class="mt-4 flex flex-wrap justify-center gap-4">
+          <a
+            href={site.calendly}
+            class="rounded-sharp border border-accent-soft bg-accent-soft px-6 py-3 font-mono text-sm font-medium text-base transition hover:brightness-110"
+          >
+            Book a call →
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            class="rounded-sharp border border-border px-6 py-3 font-mono text-sm font-medium text-ink transition hover:bg-surface-2"
+          >
+            Contact us
+          </a>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

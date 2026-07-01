@@ -1,0 +1,73 @@
+---
+import Container from "./ui/Container.astro";
+import Logo from "./Logo.astro";
+import { Icon } from "astro-icon/components";
+import { site } from "../config/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-base">
+  <Container class="py-16">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div class="flex flex-col gap-4">
+        <Logo />
+        <p class="max-w-xs text-ink-dim">
+          {site.tagline}. We design, build, and ship AI systems for startups,
+          SMBs, and enterprises across the US and Latin America.
+        </p>
+        <a
+          href={`mailto:${site.email}`}
+          class="text-sm text-accent-soft hover:underline"
+        >
+          {site.email}
+        </a>
+
+        <!-- redes -->
+        <div class="mt-2 flex items-center gap-3">
+          <a
+            href={site.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="inline-flex size-9 items-center justify-center rounded-sharp border border-border bg-surface transition-colors hover:border-ink"
+          >
+            <Icon name="logos:linkedin-icon" class="size-4" />
+          </a>
+
+          {/* Instagram: placeholder. Cuando tengan el link, ponlo en site.socials.instagram
+              y cambia el href="#" por {site.socials.instagram}. */}
+          <a
+            href="#"
+            aria-label="Instagram (próximamente)"
+            class="inline-flex size-9 items-center justify-center rounded-sharp border border-border bg-surface opacity-50 transition-colors hover:border-ink"
+          >
+            <Icon name="logos:instagram-icon" class="size-4" />
+          </a>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-3 md:items-end">
+        {
+          site.nav.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm text-ink-dim transition hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <span class="text-xs text-ink-dim">
+        © {year} EigenCore. All rights reserved.
+      </span>
+      <span class="text-xs text-ink-dim">Real AI, in production.</span>
+    </div>
+  </Container>
+</footer>

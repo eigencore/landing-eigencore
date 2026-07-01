@@ -1,0 +1,60 @@
+---
+import Container from "./ui/Container.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { Icon } from "astro-icon/components";
+import { site } from "../config/site";
+
+// TODO: reemplazar nombres, roles y bios reales (y fotos si quieren, en vez del avatar pixel).
+const team = [
+  {
+    name: "Co‑founder",
+    role: "ML & Modeling",
+    bio: "Leads modeling, fine-tuning, and the hard ML — risk, forecasting, and custom models in production.",
+    linkedin: site.socials.linkedin,
+  },
+  {
+    name: "Co‑founder",
+    role: "AI Engineering & Platform",
+    bio: "Builds the agents, pipelines, and infrastructure that take models from prototype to reliable production systems.",
+    linkedin: site.socials.linkedin,
+  },
+];
+---
+
+<section id="team" class="border-b border-border">
+  <Container class="py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Team"
+      title="A senior team, not a factory"
+      subtitle="EigenCore is small and senior by design — the people you talk to are the people who build. Deep expertise, a direct line, and no handoffs."
+    />
+
+    <div class="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-2">
+      {
+        team.map((m) => (
+          <div
+            data-reveal
+            class="flex flex-col gap-4 rounded-sharp border border-border bg-surface/50 p-8 backdrop-blur-sm"
+          >
+            <span class="inline-flex size-16 items-center justify-center rounded-sharp border border-border bg-surface text-accent-soft">
+              <Icon name="pixelarticons:user" class="size-8" />
+            </span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink">{m.name}</h3>
+              <p class="mt-1 text-sm text-accent-soft">{m.role}</p>
+            </div>
+            <p class="text-ink-dim">{m.bio}</p>
+            <a
+              href={m.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto w-fit text-sm text-ink-dim transition-colors hover:text-ink"
+            >
+              LinkedIn →
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

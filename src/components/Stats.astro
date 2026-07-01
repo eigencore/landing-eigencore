@@ -1,0 +1,38 @@
+---
+import Container from "./ui/Container.astro";
+
+// Métricas de despliegues reales.
+// NOTA: el uplift de ventas medtech (30%) es un placeholder — reemplázalo por el dato real.
+const stats = [
+  { n: 500, suffix: "K+", label: "Conversations / month", border: "border-accent" },
+  { n: 90, suffix: "%", label: "Average CSAT on support bots", border: "border-accent-soft" },
+  { n: 25, suffix: "%", label: "More hires via AI pipelines", border: "border-accent-deep" },
+  { n: 30, suffix: "%", label: "Sales uplift in medtech", border: "border-ink" },
+];
+---
+
+<section id="stats" class="border-b border-border">
+  <Container class="py-20 md:py-28">
+    <h2
+      data-reveal
+      class="max-w-2xl font-display text-3xl font-bold tracking-tight text-ink md:text-4xl"
+    >
+      Numbers from <span class="text-accent-soft">real deployments</span>.
+    </h2>
+
+    <div class="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div data-reveal class:list={["border-l-2 pl-5", s.border]}>
+            <div class="font-display text-4xl font-bold text-ink md:text-5xl">
+              <span data-count={s.n} data-suffix={s.suffix}>
+                0
+              </span>
+            </div>
+            <div class="mt-2 text-sm text-ink-dim">{s.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,42 @@
+---
+/** Encabezado de sección reutilizable: eyebrow (pill) + título + subtítulo. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: "left" | "center";
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  subtitle,
+  align = "center",
+  class: className = "",
+} = Astro.props;
+
+const alignCls =
+  align === "center"
+    ? "mx-auto items-center text-center"
+    : "items-start text-left";
+---
+
+<div class:list={["flex max-w-2xl flex-col gap-5", alignCls, className]}>
+  {
+    eyebrow && (
+      <span
+        data-reveal
+        class="inline-flex w-fit rounded-sharp bg-accent-soft px-3 py-1 font-mono text-xs font-medium uppercase tracking-widest text-base"
+      >
+        {eyebrow}
+      </span>
+    )
+  }
+  <h2
+    data-reveal
+    class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+  >
+    {title}
+  </h2>
+  {subtitle && <p data-reveal class="text-lg text-ink-dim">{subtitle}</p>}
+</div>

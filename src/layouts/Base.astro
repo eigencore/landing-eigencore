@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+import PixelField from "../components/PixelField.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "EigenCore — AI consultancy",
+  description = "We design and deploy agentic AI systems that transform how your business operates.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    {/* Marca que el JS está disponible antes de pintar (evita flash del reveal) */}
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    {/* Fondo global: cuadros pixel detrás de todo el contenido */}
+    <div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+      <PixelField class="absolute inset-0" />
+    </div>
+    <slot />
+  </body>
+</html>

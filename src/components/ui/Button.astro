@@ -1,0 +1,30 @@
+---
+/**
+ * Botón / link reutilizable. Único lugar donde vive el estilo de los botones.
+ * Cambia aquí y se actualizan en toda la página.
+ */
+type Variant = "primary" | "secondary" | "ghost";
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  class?: string;
+}
+
+const { href = "#", variant = "primary", class: className = "" } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-sharp px-6 py-3 font-mono text-sm font-medium transition duration-200";
+
+const variants: Record<Variant, string> = {
+  primary:
+    "border border-ink bg-ink text-base hover:border-accent-soft hover:bg-accent-soft",
+  secondary:
+    "border border-border bg-surface text-ink hover:border-ink hover:bg-surface-2",
+  ghost: "text-ink-dim hover:text-ink",
+};
+---
+
+<a href={href} class:list={[base, variants[variant], className]}>
+  <slot />
+</a>

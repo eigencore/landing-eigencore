@@ -1,0 +1,29 @@
+---
+import Container from "./ui/Container.astro";
+import Button from "./ui/Button.astro";
+import Logo from "./Logo.astro";
+import { site } from "../config/site";
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-border/60 bg-base/70 backdrop-blur-md"
+>
+  <Container class="flex h-16 items-center justify-between">
+    <Logo />
+
+    <nav class="hidden items-center gap-8 md:flex">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class="font-mono text-sm text-ink-dim transition hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <Button href={`mailto:${site.email}`} variant="primary">Contact us</Button>
+  </Container>
+</header>
