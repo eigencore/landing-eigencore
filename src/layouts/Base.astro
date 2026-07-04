@@ -1,20 +1,26 @@
 ---
 import "../styles/global.css";
 import PixelField from "../components/PixelField.astro";
+import { getLang, useTranslations } from "../i18n/utils";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = "EigenCore — AI consultancy",
-  description = "We design and deploy agentic AI systems that transform how your business operates.",
-} = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const { title = t.meta.title, description = t.meta.description } =
+  Astro.props;
+
+const site = Astro.site!;
+const enUrl = new URL("/", site).toString();
+const esUrl = new URL("/es/", site).toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +29,24 @@ const {
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="/icon-light.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="/icon-dark.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />

@@ -5,7 +5,6 @@
 export const site = {
   name: "EigenCore",
   domain: "eigencore.ai",
-  tagline: "Real AI, all the way to production",
   email: "hello@eigencore.ai",
   // TODO: reemplazar con el link real de agenda (Calendly / Cal.com).
   calendly: "https://calendly.com/eigencore/intro",
@@ -17,11 +16,13 @@ export const site = {
     instagram: "",
   },
 
+  // Los labels viven en los diccionarios de traducción (src/i18n) por `id`;
+  // los href no cambian entre idiomas.
   nav: [
-    { label: "Services", href: "#technology" },
-    { label: "Work", href: "#use-cases" },
-    { label: "Team", href: "#team" },
-    { label: "Contact", href: "#cta" },
+    { id: "services", href: "#technology" },
+    { id: "work", href: "#use-cases" },
+    { id: "team", href: "#team" },
+    { id: "contact", href: "#cta" },
   ],
 } as const;
 

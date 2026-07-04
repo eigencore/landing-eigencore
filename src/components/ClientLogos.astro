@@ -1,5 +1,9 @@
 ---
 import Container from "./ui/Container.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // Clientes. Por ahora como wordmarks de texto — cuando tengas los SVG de cada
 // marca, reemplaza cada <span> por su logo (idealmente monocromo para el tema oscuro).
@@ -19,7 +23,7 @@ const clients = [
       data-reveal
       class="text-center font-mono text-xs uppercase tracking-widest text-ink-dim"
     >
-      Trusted by teams building with AI
+      {t.clientLogos.trustedBy}
     </p>
     <div
       data-reveal

@@ -1,0 +1,39 @@
+---
+import { getLang } from "../i18n/utils";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+
+const lang = getLang(Astro.currentLocale);
+---
+
+<div
+  class:list={[
+    "inline-flex items-center gap-1 font-mono text-xs text-ink-dim",
+    className,
+  ]}
+>
+  <a
+    href="/"
+    aria-current={lang === "en" ? "page" : undefined}
+    class:list={[
+      "rounded-sharp px-1.5 py-1 transition-colors",
+      lang === "en" ? "text-ink" : "hover:text-ink",
+    ]}
+  >
+    EN
+  </a>
+  <span aria-hidden="true">/</span>
+  <a
+    href="/es/"
+    aria-current={lang === "es" ? "page" : undefined}
+    class:list={[
+      "rounded-sharp px-1.5 py-1 transition-colors",
+      lang === "es" ? "text-ink" : "hover:text-ink",
+    ]}
+  >
+    ES
+  </a>
+</div>

@@ -1,6 +1,10 @@
 ---
 import Container from "./ui/Container.astro";
 import SectionHeading from "./SectionHeading.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // Filas del sidebar (avatar pixel + placeholders).
 const convos = [
@@ -10,13 +14,12 @@ const convos = [
   { color: "bg-ink", active: false },
 ];
 
-// Burbujas del chat.
-const messages = [
-  { from: "them", text: "Can your platform message 20,000 clients?" },
-  { from: "us", text: "Absolutely — our agents handle it, fully personalized." },
-  { from: "them", text: "That's amazing. I'd love to test it with my team." },
-  { from: "us", text: "Perfect! Let's schedule a quick call." },
-];
+// Burbujas del chat (el texto viene de los diccionarios de i18n).
+const messageSides = ["them", "us", "them", "us"] as const;
+const messages = messageSides.map((from, i) => ({
+  from,
+  ...t.platform.messages[i],
+}));
 
 // Mini bar chart de la tarjeta flotante.
 const bars = [40, 68, 32, 82, 54, 74, 46];
@@ -25,9 +28,9 @@ const bars = [40, 68, 32, 82, 54, 74, 46];
 <section id="platform" class="border-b border-border">
   <Container class="py-24 md:py-32">
     <SectionHeading
-      eyebrow="Platform"
-      title="Human on the loop. And humans in the loop."
-      subtitle="AI agents conduct conversations at scale, freeing your specialists to handle only what demands judgment, privileged access, or advanced negotiation."
+      eyebrow={t.platform.eyebrow}
+      title={t.platform.title}
+      subtitle={t.platform.subtitle}
     />
 
     <div data-reveal class="relative mx-auto mt-16 max-w-4xl">
@@ -48,7 +51,7 @@ const bars = [40, 68, 32, 82, 54, 74, 46];
           <span
             class="ml-auto inline-flex items-center gap-1.5 rounded-sharp border border-accent px-2 py-0.5 font-mono text-[11px] text-accent"
           >
-            <span class="size-1.5 bg-accent"></span> AI active
+            <span class="size-1.5 bg-accent"></span> {t.platform.aiActive}
           </span>
         </div>
 
@@ -95,7 +98,7 @@ const bars = [40, 68, 32, 82, 54, 74, 46];
               </div>
               <button
                 class="h-9 rounded-sharp bg-ink px-4 font-mono text-xs text-base"
-                >Send</button
+                >{t.platform.send}</button
               >
             </div>
           </div>

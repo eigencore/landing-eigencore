@@ -1,21 +1,18 @@
 ---
 import { site } from "../config/site";
 
-/** Wordmark + marca pixel (placeholder hasta tener el logo final). */
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
 ---
 
-<a href="/" class:list={["group inline-flex items-center gap-2.5", className]}>
-  <span class="grid grid-cols-2 gap-0.5">
-    <span class="size-2 bg-accent transition group-hover:bg-accent-deep"></span>
-    <span class="size-2 bg-accent-soft"></span>
-    <span class="size-2 bg-accent-deep"></span>
-    <span class="size-2 bg-ink transition group-hover:bg-accent"></span>
-  </span>
-  <span class="font-display text-lg font-bold tracking-tight text-ink">
-    {site.name}
-  </span>
+<a href="/" class:list={["inline-flex items-center", className]}>
+  <img
+    src="/4.png"
+    alt={site.name}
+    width="1128"
+    height="382"
+    class="h-8 w-auto"
+  />
 </a>

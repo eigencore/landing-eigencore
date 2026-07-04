@@ -2,8 +2,13 @@
 import Container from "./ui/Container.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { Icon } from "astro-icon/components";
+import { getLang, useTranslations } from "../i18n/utils";
 
-// Satélites equiespaciados en un círculo (radial simétrico).
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Satélites equiespaciados en un círculo (radial simétrico). Marcas de
+// terceros: los labels no se traducen.
 const tools = [
   { icon: "logos:salesforce", label: "Salesforce" },
   { icon: "logos:hubspot", label: "HubSpot" },
@@ -12,95 +17,111 @@ const tools = [
   { icon: "logos:google-drive", label: "Google Drive" },
   { icon: "logos:slack", label: "Slack" },
 ];
-const R = 38; // radio en % del lienzo
-const sats = tools.map((t, i) => {
+const R = 34; // radio en % del lienzo
+const sats = tools.map((tool, i) => {
   const ang = (-90 + (360 / tools.length) * i) * (Math.PI / 180);
   return {
-    ...t,
+    ...tool,
     x: 50 + R * Math.cos(ang),
     y: 50 + R * Math.sin(ang),
   };
 });
 
-const perks = [
-  { icon: "pixelarticons:sync", label: "Seamless automation" },
-  { icon: "pixelarticons:clock", label: "Real-time data sync" },
-  { icon: "pixelarticons:sliders", label: "Customizable solutions" },
-];
+const perkIcons = [
+  "pixelarticons:sync",
+  "pixelarticons:clock",
+  "pixelarticons:sliders",
+] as const;
+const perks = perkIcons.map((icon, i) => ({
+  icon,
+  ...t.integrations.perks[i],
+}));
 ---
 
 <section id="integrations" class="border-b border-border">
   <Container class="py-24 md:py-32">
     <SectionHeading
-      eyebrow="Integrations"
-      title="Integrations that transform without disrupting"
-      subtitle="Connect EigenCore with your favorite tools, CRMs, spreadsheets, data stores, and support platforms. We design custom flows around your business."
+      eyebrow={t.integrations.eyebrow}
+      title={t.integrations.title}
+      subtitle={t.integrations.subtitle}
     />
 
-    <!-- Grafo de nodos (desktop) -->
+    <!-- Diagrama contenido en un panel (aísla del PixelField de fondo) -->
     <div
-      class="relative mx-auto mt-16 hidden aspect-square w-full max-w-xl md:block"
+      data-reveal
+      class="relative mx-auto mt-14 hidden w-full max-w-2xl overflow-hidden rounded-sharp border border-border bg-surface shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset,0_24px_60px_-30px_rgba(0,0,0,0.8)] md:block"
     >
-      <!-- líneas: se dibujan al scrollear -->
-      <svg
-        viewBox="0 0 100 100"
-        class="absolute inset-0 h-full w-full text-accent-soft"
-        aria-hidden="true"
-      >
+      <div class="relative mx-auto aspect-square w-full p-14 lg:p-20">
+        <!-- conexiones -->
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          class="absolute inset-0 h-full w-full text-accent-deep"
+          aria-hidden="true"
+        >
+          {
+            sats.map((s) => (
+              <line
+                x1="50"
+                y1="50"
+                x2={s.x}
+                y2={s.y}
+                stroke="currentColor"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            ))
+          }
+        </svg>
+
+        <!-- glow del hub -->
+        <div
+          class="pointer-events-none absolute left-1/2 top-1/2 size-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[64px]"
+          aria-hidden="true"
+        >
+        </div>
+
+        <!-- hub central (foco) -->
+        <div
+          class="absolute left-1/2 top-1/2 z-10 flex size-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sharp border border-accent/60 bg-surface-2 shadow-[0_0_0_1px_rgba(74,112,169,0.15),0_12px_32px_-12px_rgba(74,112,169,0.5)]"
+        >
+          <img
+            src="/icon-dark.png"
+            alt="EigenCore"
+            width="512"
+            height="512"
+            class="size-12"
+          />
+        </div>
+
+        <!-- satélites (tarjetas uniformes + label) -->
         {
           sats.map((s) => (
-            <line
-              data-draw
-              pathLength="1"
-              x1="50"
-              y1="50"
-              x2={s.x}
-              y2={s.y}
-              stroke="currentColor"
-              stroke-width="1.5"
-              vector-effect="non-scaling-stroke"
-            />
+            <div
+              class="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+              style={`left:${s.x}%;top:${s.y}%`}
+            >
+              <div class="flex size-[72px] items-center justify-center rounded-sharp bg-white p-4 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.85)] ring-1 ring-black/5 transition duration-200 hover:ring-2 hover:ring-accent/40">
+                <Icon name={s.icon} class="size-8" />
+              </div>
+              <span class="absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] tracking-tight text-ink-dim">
+                {s.label}
+              </span>
+            </div>
           ))
         }
-      </svg>
-
-      <!-- hub central -->
-      <div
-        data-reveal
-        class="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sharp border-2 border-accent bg-surface shadow-[4px_4px_0_0_var(--color-accent)]"
-      >
-        <span class="grid grid-cols-2 gap-1">
-          <span class="size-3 bg-accent"></span>
-          <span class="size-3 bg-accent-soft"></span>
-          <span class="size-3 bg-accent-deep"></span>
-          <span class="size-3 bg-ink"></span>
-        </span>
       </div>
-
-      <!-- satélites -->
-      {
-        sats.map((s) => (
-          <div
-            data-reveal
-            class="absolute flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sharp border border-border bg-ink transition-transform duration-200 hover:-translate-y-[calc(50%+4px)]"
-            style={`left:${s.x}%;top:${s.y}%`}
-            title={s.label}
-          >
-            <Icon name={s.icon} class="size-8" />
-          </div>
-        ))
-      }
     </div>
 
     <!-- Fallback grid (mobile) -->
-    <div class="mt-12 grid grid-cols-3 gap-3 md:hidden">
+    <div class="mt-12 grid grid-cols-3 gap-4 md:hidden">
       {
         sats.map((s) => (
-          <div
-            data-reveal
-            class="flex aspect-square items-center justify-center rounded-sharp border border-border bg-ink"
-          >
-            <Icon name={s.icon} class="size-8" />
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex aspect-square w-full items-center justify-center rounded-sharp bg-white p-4 ring-1 ring-black/5">
+              <Icon name={s.icon} class="size-8" />
+            </div>
+            <span class="font-mono text-[10px] text-ink-dim">{s.label}</span>
           </div>
         ))
       }

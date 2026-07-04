@@ -3,6 +3,10 @@ import Container from "./ui/Container.astro";
 import Logo from "./Logo.astro";
 import { Icon } from "astro-icon/components";
 import { site } from "../config/site";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const year = new Date().getFullYear();
 ---
@@ -13,8 +17,7 @@ const year = new Date().getFullYear();
       <div class="flex flex-col gap-4">
         <Logo />
         <p class="max-w-xs text-ink-dim">
-          {site.tagline}. We design, build, and ship AI systems for startups,
-          SMBs, and enterprises across the US and Latin America.
+          {t.footer.description}
         </p>
         <a
           href={`mailto:${site.email}`}
@@ -29,7 +32,7 @@ const year = new Date().getFullYear();
             href={site.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn"
+            aria-label={t.footer.linkedinLabel}
             class="inline-flex size-9 items-center justify-center rounded-sharp border border-border bg-surface transition-colors hover:border-ink"
           >
             <Icon name="logos:linkedin-icon" class="size-4" />
@@ -39,7 +42,7 @@ const year = new Date().getFullYear();
               y cambia el href="#" por {site.socials.instagram}. */}
           <a
             href="#"
-            aria-label="Instagram (próximamente)"
+            aria-label={t.footer.instagramLabel}
             class="inline-flex size-9 items-center justify-center rounded-sharp border border-border bg-surface opacity-50 transition-colors hover:border-ink"
           >
             <Icon name="logos:instagram-icon" class="size-4" />
@@ -54,7 +57,7 @@ const year = new Date().getFullYear();
               href={item.href}
               class="text-sm text-ink-dim transition hover:text-ink"
             >
-              {item.label}
+              {t.nav[item.id]}
             </a>
           ))
         }
@@ -65,9 +68,9 @@ const year = new Date().getFullYear();
       class="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <span class="text-xs text-ink-dim">
-        © {year} EigenCore. All rights reserved.
+        © {year} EigenCore. {t.footer.rights}
       </span>
-      <span class="text-xs text-ink-dim">Real AI, in production.</span>
+      <span class="text-xs text-ink-dim">{t.footer.tagline}</span>
     </div>
   </Container>
 </footer>

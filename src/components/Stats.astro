@@ -1,14 +1,18 @@
 ---
 import Container from "./ui/Container.astro";
+import { getLang, useTranslations } from "../i18n/utils";
 
-// Métricas de despliegues reales.
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Métricas de despliegues reales (los labels viven en los diccionarios de i18n).
 // NOTA: el uplift de ventas medtech (30%) es un placeholder — reemplázalo por el dato real.
 const stats = [
-  { n: 500, suffix: "K+", label: "Conversations / month", border: "border-accent" },
-  { n: 90, suffix: "%", label: "Average CSAT on support bots", border: "border-accent-soft" },
-  { n: 25, suffix: "%", label: "More hires via AI pipelines", border: "border-accent-deep" },
-  { n: 30, suffix: "%", label: "Sales uplift in medtech", border: "border-ink" },
-];
+  { n: 500, suffix: "K+", border: "border-accent" },
+  { n: 90, suffix: "%", border: "border-accent-soft" },
+  { n: 25, suffix: "%", border: "border-accent-deep" },
+  { n: 30, suffix: "%", border: "border-ink" },
+].map((s, i) => ({ ...s, label: t.stats.items[i].label }));
 ---
 
 <section id="stats" class="border-b border-border">
@@ -17,7 +21,8 @@ const stats = [
       data-reveal
       class="max-w-2xl font-display text-3xl font-bold tracking-tight text-ink md:text-4xl"
     >
-      Numbers from <span class="text-accent-soft">real deployments</span>.
+      {t.stats.headingLead}{" "}
+      <span class="text-accent-soft">{t.stats.headingAccent}</span>.
     </h2>
 
     <div class="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">

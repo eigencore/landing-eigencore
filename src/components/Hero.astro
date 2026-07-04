@@ -3,6 +3,10 @@ import Container from "./ui/Container.astro";
 import Button from "./ui/Button.astro";
 import Badge from "./ui/Badge.astro";
 import { site } from "../config/site";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
 <section class="relative">
@@ -11,27 +15,26 @@ import { site } from "../config/site";
   >
     <Badge class="mb-8" data-reveal>
       <span class="inline-block size-2 bg-accent"></span>
-      <span class="text-ink">AI consultancy</span>
-      <span class="text-ink-dim">· US &amp; LatAm</span>
+      <span class="text-ink">{t.hero.badgePrefix}</span>
+      <span class="text-ink-dim">· {t.hero.badgeSuffix}</span>
     </Badge>
 
     <h1
       data-reveal
       class="max-w-4xl font-display text-5xl font-bold leading-[1.03] tracking-tight text-ink md:text-7xl lg:text-8xl"
     >
-      Real AI, all the way to <span class="text-accent-soft">production.</span>
+      {t.hero.titleLead}{" "}
+      <span class="text-accent-soft">{t.hero.titleAccent}</span>
     </h1>
 
     <p data-reveal class="mt-8 max-w-xl text-lg text-ink-dim">
-      From a single LLM feature to custom models trained and hosted in‑house,
-      EigenCore designs and builds AI that works in the real world — for
-      startups, SMBs, and enterprises across the US and Latin America.
+      {t.hero.subtitle}
     </p>
 
     <div data-reveal class="mt-10 flex flex-wrap justify-center gap-4">
-      <Button href={site.calendly} variant="primary">Book a call →</Button>
+      <Button href={site.calendly} variant="primary">{t.hero.bookCall}</Button>
       <Button href={`mailto:${site.email}`} variant="secondary">
-        Contact us
+        {t.hero.contactUs}
       </Button>
     </div>
   </Container>

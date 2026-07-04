@@ -2,7 +2,12 @@
 import Container from "./ui/Container.astro";
 import Button from "./ui/Button.astro";
 import Logo from "./Logo.astro";
+import LangSwitch from "./LangSwitch.astro";
 import { site } from "../config/site";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
 <header
@@ -18,12 +23,17 @@ import { site } from "../config/site";
             href={item.href}
             class="font-mono text-sm text-ink-dim transition hover:text-ink"
           >
-            {item.label}
+            {t.nav[item.id]}
           </a>
         ))
       }
     </nav>
 
-    <Button href={`mailto:${site.email}`} variant="primary">Contact us</Button>
+    <div class="flex items-center gap-4">
+      <LangSwitch />
+      <Button href={`mailto:${site.email}`} variant="primary">
+        {t.nav.contactCta}
+      </Button>
+    </div>
   </Container>
 </header>
