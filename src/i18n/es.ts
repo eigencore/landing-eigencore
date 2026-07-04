@@ -183,13 +183,13 @@ export const es: typeof en = {
     linkedin: "LinkedIn →",
     members: [
       {
-        name: "Co-fundador",
-        role: "ML y modelado",
+        name: "Maximiliano Galindo",
+        role: "Co-fundador · ML y modelado",
         bio: "Lidera el modelado, el fine-tuning y el ML complejo — riesgo, pronósticos y modelos propios en producción.",
       },
       {
-        name: "Co-fundador",
-        role: "Ingeniería de IA y plataforma",
+        name: "Alejandro León",
+        role: "Co-fundador · Ingeniería de IA y plataforma",
         bio: "Construye los agentes, pipelines e infraestructura que llevan los modelos de prototipo a sistemas de producción confiables.",
       },
     ],
@@ -207,7 +207,8 @@ export const es: typeof en = {
     description:
       "IA real, hasta producción. Diseñamos, construimos y llevamos a producción sistemas de IA para startups, pymes y empresas en EE. UU. y Latinoamérica.",
     linkedinLabel: "LinkedIn",
-    instagramLabel: "Instagram (próximamente)",
+    instagramLabel: "Instagram",
+    githubLabel: "GitHub",
     rights: "Todos los derechos reservados.",
     tagline: "IA real, en producción.",
   },

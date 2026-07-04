@@ -9,12 +9,29 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
-<section class="relative">
+<section class="relative isolate overflow-hidden">
+  <!-- Fondo intencional: tapa los cuadros animados en el hero y añade
+       profundidad (grid técnico sutil + glow azul). Detrás del contenido. -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute inset-0 bg-base"></div>
+    <div
+      class="absolute inset-0"
+      style="background-image:linear-gradient(to right,rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(115% 85% at 50% 38%,#000 8%,transparent 72%);mask-image:radial-gradient(115% 85% at 50% 38%,#000 8%,transparent 72%);"
+    >
+    </div>
+    <div
+      class="absolute left-1/2 top-[36%] h-[560px] w-[900px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/12 blur-[150px]"
+    >
+    </div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-base">
+    </div>
+  </div>
+
   <Container
-    class="flex min-h-[88vh] flex-col items-center justify-center py-24 text-center"
+    class="relative flex min-h-[88vh] flex-col items-center justify-center py-24 text-center"
   >
     <Badge class="mb-8" data-reveal>
-      <span class="inline-block size-2 bg-accent"></span>
+      <span class="inline-block size-2 animate-pulse bg-accent"></span>
       <span class="text-ink">{t.hero.badgePrefix}</span>
       <span class="text-ink-dim">· {t.hero.badgeSuffix}</span>
     </Badge>
@@ -27,7 +44,7 @@ const t = useTranslations(lang);
       <span class="text-accent-soft">{t.hero.titleAccent}</span>
     </h1>
 
-    <p data-reveal class="mt-8 max-w-xl text-lg text-ink-dim">
+    <p data-reveal class="mt-8 max-w-xl text-balance text-lg text-ink-dim">
       {t.hero.subtitle}
     </p>
 

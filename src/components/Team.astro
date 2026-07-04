@@ -1,18 +1,21 @@
 ---
 import Container from "./ui/Container.astro";
 import SectionHeading from "./SectionHeading.astro";
-import { Icon } from "astro-icon/components";
-import { site } from "../config/site";
 import { getLang, useTranslations } from "../i18n/utils";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// TODO: reemplazar nombres, roles y bios reales (y fotos si quieren, en vez del avatar pixel).
-const team = t.team.members.map((m) => ({
-  ...m,
-  linkedin: site.socials.linkedin,
-}));
+// Identificadores (foto + LinkedIn) — no traducibles, se zipean por índice con
+// los miembros de i18n. Índice 0 = ML (Max), índice 1 = AI Engineering (Alex).
+const meta = [
+  {
+    photo: "/pp_max.jpeg",
+    linkedin: "https://www.linkedin.com/in/maximiliano-de-jesus-galindo-hernandez",
+  },
+  { photo: "/pp_alex.jpeg", linkedin: "https://www.linkedin.com/in/alejandro-leons/" },
+];
+const team = t.team.members.map((m, i) => ({ ...m, ...meta[i] }));
 ---
 
 <section id="team" class="border-b border-border">
@@ -30,9 +33,14 @@ const team = t.team.members.map((m) => ({
             data-reveal
             class="flex flex-col gap-4 rounded-sharp border border-border bg-surface/50 p-8 backdrop-blur-sm"
           >
-            <span class="inline-flex size-16 items-center justify-center rounded-sharp border border-border bg-surface text-accent-soft">
-              <Icon name="pixelarticons:user" class="size-8" />
-            </span>
+            <img
+              src={m.photo}
+              alt={m.name}
+              width="160"
+              height="160"
+              loading="lazy"
+              class="size-20 rounded-sharp object-cover ring-1 ring-border"
+            />
             <div>
               <h3 class="font-display text-xl font-bold text-ink">{m.name}</h3>
               <p class="mt-1 text-sm text-accent-soft">{m.role}</p>

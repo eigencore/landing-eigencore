@@ -185,13 +185,13 @@ export const en = {
     linkedin: "LinkedIn →",
     members: [
       {
-        name: "Co‑founder",
-        role: "ML & Modeling",
+        name: "Maximiliano Galindo",
+        role: "Co‑founder · ML & Modeling",
         bio: "Leads modeling, fine-tuning, and the hard ML — risk, forecasting, and custom models in production.",
       },
       {
-        name: "Co‑founder",
-        role: "AI Engineering & Platform",
+        name: "Alejandro León",
+        role: "Co‑founder · AI Engineering & Platform",
         bio: "Builds the agents, pipelines, and infrastructure that take models from prototype to reliable production systems.",
       },
     ],
@@ -209,7 +209,8 @@ export const en = {
     description:
       "Real AI, all the way to production. We design, build, and ship AI systems for startups, SMBs, and enterprises across the US and Latin America.",
     linkedinLabel: "LinkedIn",
-    instagramLabel: "Instagram (coming soon)",
+    instagramLabel: "Instagram",
+    githubLabel: "GitHub",
     rights: "All rights reserved.",
     tagline: "Real AI, in production.",
   },
