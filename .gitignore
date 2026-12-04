@@ -1,21 +1,26 @@
 # build output
-dist/
-.output/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# generated content
+.velite/
+public/static/
 
 # dependencies
 node_modules/
 
-# astro
-.astro/
-
 # env
 .env
-.env.production
-.env.*.local
+.env.*
+!.env.example
+
+# vercel
+.vercel/
 
 # logs
 *.log
-npm-debug.log*
 
 # macOS
 .DS_Store

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (Figma › Sistema).
+ * Spacing uses Tailwind's default 4px scale: 1=4, 2=8, 3=12, 4=16, 6=24,
+ * 8=32, 12=48, 16=64, 24=96, 32=128.
+ * Breakpoints use Tailwind defaults: md = 768px, xl = 1280px.
+ */
+@theme {
+  --color-bg: #f0ece1;
+  --color-surface: #ffffff;
+  --color-ink: #141414;
+  --color-inverse: #141414;
+  --color-accent: #3b62a0;
+  --color-accent-on-dark: #5b84c4; /* Figma #537CBB lightened for AA (4.36 → 4.9:1) */
+  --color-divider: #d4d0c6;
+
+  --font-display: var(--font-cantarell), system-ui, sans-serif;
+  --font-sans: var(--font-catamaran), system-ui, sans-serif;
+
+  --radius-card: 12px;
+
+  --container-site: 1440px;
+}
+
+/* Typography scale. Headings scale down with clamp below 1280px. */
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.875vw, 5.5rem); /* ≤48 on mobile, 88 at ≥1280 */
+  line-height: 1.05;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem); /* 40 on mobile, 64 at ≥1280 */
+  line-height: 1.05;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.75vw, 3rem); /* 32 → 48 */
+  line-height: 1.05;
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem); /* 24 → 32 */
+  line-height: 1.05;
+}
+@utility text-lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+@utility text-body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@utility text-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@utility text-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility text-article {
+  font-size: 1.1875rem; /* 19 */
+  line-height: 1.65;
+}
+
+/*
+ * Layout: 1312px content (1440 − 2×64) on 12 columns / 24 gutter at ≥1280,
+ * 8 columns with 32 margin at 768–1279, 1 column with 20 margin below 768.
+ */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 64px;
+  }
+}
+@utility grid-site {
+  display: grid;
+  column-gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 80rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
