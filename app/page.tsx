@@ -1,63 +1,86 @@
-// Temporary stage-2 component gallery; replaced by the real home in stage 4.
-import { Badge } from "@/components/Badge";
+import Image from "next/image";
 import { Button } from "@/components/Button";
-import { Chip } from "@/components/Chip";
-import { Note } from "@/components/Note";
 import { PaperCard } from "@/components/PaperCard";
-import { PaperRow } from "@/components/PaperRow";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Table } from "@/components/Table";
-import { MdxContent } from "@/components/mdx/MdxContent";
-import { getPaper, getProducts, getRecentPapers, hasPage } from "@/lib/content";
+import { about, hero, productsIntro } from "@/content/site";
+import { getProducts, getRecentPapers, hasPage } from "@/lib/content";
 import { formatMeta } from "@/lib/format";
 
 export default function Home() {
+  const papers = getRecentPapers(3);
+  const products = getProducts();
+
   return (
-    <main id="contenido" className="container-site flex flex-col gap-12 py-24">
-      <div className="flex items-center gap-6">
-        <Button href="/investigacion">Leer la investigación</Button>
-        <Button variant="secondary">Leer la investigación</Button>
-        <Button variant="secondary" disabled>Chat · próximamente</Button>
-      </div>
-      <div className="flex items-center gap-6">
-        <Chip href="/" active>Todo</Chip>
-        <Chip href="/" active={false}>Todo</Chip>
-        <Badge />
-        <span className="bg-inverse p-4"><Badge tone="dark" /></span>
-      </div>
-      <SectionHeader eyebrow="Investigación" title="Investigación" link={{ href: "/investigacion", label: "Ver todo →" }} />
-      <div className="grid-site gap-y-6">
-        {getRecentPapers(3).map((p) => (
-          <div key={p.slug} className="xl:col-span-4">
-            <PaperCard meta={formatMeta(p)} title={p.title} summary={p.summary} href={hasPage(p) ? `/investigacion/${p.slug}` : undefined} />
+    <main id="contenido">
+      <section aria-labelledby="hero-title" className="container-site py-32">
+        <div className="grid-site items-center gap-y-12">
+          <div className="flex flex-col gap-6 md:col-span-5 xl:col-span-7">
+            <h1 id="hero-title" className="text-display">
+              {hero.title}
+            </h1>
+            <p className="text-lead">{hero.lead}</p>
+            <div className="flex flex-wrap gap-4 pt-6">
+              <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
+              <Button variant="secondary" disabled>
+                {hero.secondaryCta.label}
+              </Button>
+            </div>
           </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-6">
-        {getProducts().map((p) => <ProductCard key={p.title} title={p.title} summary={p.summary} comingSoon={p.status === "proximamente"} />)}
-      </div>
-      <div className="grid-site"><div className="xl:col-span-7 xl:col-start-4"><MdxContent code={getPaper("evaluacion-modelos-abiertos-espanol-mexicano")!.body} toc={getPaper("evaluacion-modelos-abiertos-espanol-mexicano")!.toc} /></div></div>
-      <div className="border-b border-divider">
-        <PaperRow href="/x" meta="EVALUACIÓN · Diciembre 2026" title="Evaluación de modelos abiertos en español mexicano: protocolo de estudio" summary="50 prompts, evaluadores ciegos y una rúbrica de 0 a 2." />
-        <PaperRow meta="EFICIENCIA · Próximamente" title="Nuestro modelo de 124M de parámetros" summary="[Texto de Max]" />
-      </div>
-      <div className="grid-site gap-y-6">
-        <div className="flex flex-col gap-6 xl:col-span-7 xl:col-start-6">
-          <ProductCard title="API" summary="[Texto de Max]" comingSoon />
-          <Note label="Declaración de conflicto de interés">
-            <p>EigenCore planea ofrecer servicios de inferencia con algunos de los modelos evaluados. Publicamos el protocolo antes de ver resultados.</p>
-          </Note>
-          <Table>
-            <thead><tr><th>Modelo</th><th>[Criterio]</th><th>[Criterio]</th><th>[Criterio]</th></tr></thead>
-            <tbody>
-              {["A", "B", "C"].map((m) => (
-                <tr key={m}><td>Modelo {m}</td><td>—</td><td>—</td><td>—</td></tr>
-              ))}
-            </tbody>
-          </Table>
+          <div className="flex justify-end md:col-span-3 xl:col-span-5">
+            {/* Decorative: the heading already says what EigenCore is. */}
+            <Image src="/brand/1.svg" alt="" width={440} height={440} priority className="h-auto w-full max-w-[440px]" />
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section aria-labelledby="investigacion" className="container-site flex flex-col gap-12 py-24">
+        <SectionHeader id="investigacion" title="Investigación" link={{ href: "/investigacion", label: "Ver todo →" }} />
+        <ul className="grid-site gap-y-6">
+          {papers.map((paper) => (
+            <li key={paper.slug} className="md:col-span-4">
+              <PaperCard
+                meta={formatMeta(paper)}
+                title={paper.title}
+                summary={paper.summary}
+                href={hasPage(paper) ? `/investigacion/${paper.slug}` : undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="productos" aria-labelledby="productos-title" className="container-site scroll-mt-8 py-24">
+        <div className="grid-site items-start gap-y-12">
+          <div className="flex flex-col gap-6 md:sticky md:top-8 md:col-span-3 xl:col-span-5">
+            <SectionHeader id="productos-title" eyebrow="Productos" title="Productos" />
+            <p className="text-lead">{productsIntro}</p>
+          </div>
+          <ul className="flex flex-col gap-6 md:col-span-5 xl:col-span-7">
+            {products.map((product) => (
+              <li key={product.title}>
+                <ProductCard
+                  title={product.title}
+                  summary={product.summary}
+                  comingSoon={product.status === "proximamente"}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="nosotros" aria-labelledby="nosotros-title" className="container-site flex scroll-mt-8 flex-col gap-12 py-24">
+        <SectionHeader id="nosotros-title" title={about.title} />
+        <ol className="grid-site gap-y-6">
+          {about.points.map((point) => (
+            <li key={point.number} className="flex flex-col gap-3 border-t border-ink pt-6 md:col-span-4">
+              <span className="text-eyebrow text-accent">{point.number}</span>
+              <p className="text-body">{point.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </main>
   );
 }

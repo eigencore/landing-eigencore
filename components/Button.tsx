@@ -14,7 +14,7 @@ type Props = {
 // The 1px border is an inset shadow (+1px padding, matching Figma sizes) so
 // both variants measure the same.
 const base =
-  "inline-flex items-center justify-center rounded-full px-[25px] py-[13px] text-body font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-full px-[25px] py-[13px] text-body font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed";
 const variants: Record<Variant, string> = {
   primary:
     "bg-ink text-bg shadow-[inset_0_0_0_1px_var(--color-ink)] hover:bg-accent hover:shadow-[inset_0_0_0_1px_var(--color-accent)]",
