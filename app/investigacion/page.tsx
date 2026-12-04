@@ -7,6 +7,8 @@ import { formatMeta } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Investigación",
   description: "Publicamos lo que aprendemos.",
+  alternates: { canonical: "/investigacion" },
+  openGraph: { siteName: "EigenCore", locale: "es_MX", title: "Investigación · EigenCore", description: "Publicamos lo que aprendemos.", url: "/investigacion" },
 };
 
 // ?categoria=<key> → category. Unknown keys fall back to "Todo".
@@ -24,7 +26,7 @@ export default async function ResearchPage({ searchParams }: Props) {
   const papers = getPapers(active.category);
 
   return (
-    <main id="contenido" className="container-site flex flex-col gap-12 py-24">
+    <main id="contenido" className="container-site flex flex-col gap-12 py-16 md:py-24">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-6">
           <p className="text-eyebrow text-accent">Investigación</p>
@@ -44,6 +46,7 @@ export default async function ResearchPage({ searchParams }: Props) {
         </nav>
       </div>
 
+      <h2 className="sr-only">Publicaciones{active.category ? ` de ${active.label}` : ""}</h2>
       {papers.length > 0 ? (
         <ul className="border-b border-divider">
           {papers.map((paper) => (

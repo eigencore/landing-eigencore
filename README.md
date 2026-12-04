@@ -1,132 +1,52 @@
-# EigenCore — Landing
+# EigenCore — sitio web
 
-Marketing landing page for **EigenCore**, a full-spectrum AI consultancy.
-Dark, pixel-art flavored, animation-rich, and built to be fast and easy to
-maintain.
+Sitio de EigenCore, laboratorio de IA en México. Next.js (App Router) + TypeScript + Tailwind CSS v4. El contenido vive en archivos MDX dentro del repo y se valida con [Velite](https://velite.js.org).
 
-> **Real AI, all the way to production.**
+## Correr en local
 
----
-
-## Tech stack
-
-| Layer            | Choice                                                    |
-| ---------------- | -------------------------------------------------------- |
-| Framework        | [Astro](https://astro.build) (static output, SEO-first)  |
-| Runtime / PM     | [Bun](https://bun.sh)                                     |
-| Language         | TypeScript (strict)                                       |
-| Styling          | [Tailwind CSS v4](https://tailwindcss.com) (`@theme` tokens) |
-| Scroll / motion  | [GSAP](https://gsap.com) + ScrollTrigger, [Lenis](https://lenis.darkroom.engineering) |
-| Icons            | [astro-icon](https://www.astroicon.dev) + Pixelarticons + Logos (Iconify) |
-| Fonts            | Space Grotesk (display) + Hanken Grotesk (body), self-hosted via Fontsource |
-
-No backend — the site is fully static. CTAs go to email / a scheduling link.
-
----
-
-## Getting started
-
-Requires **[Bun](https://bun.sh)** (v1.3+). No Node install needed.
+Requiere [Bun](https://bun.sh).
 
 ```bash
-# install dependencies
 bun install
-
-# start the dev server (http://localhost:4321)
-bun run dev
+bun run dev      # http://localhost:3000
+bun run build    # build de producción (también valida el contenido)
+bun run lint
 ```
 
-> **Heads up — animations & Reduce Motion:** the site honors
-> `prefers-reduced-motion`. If macOS **System Settings → Accessibility → Display →
-> Reduce Motion** is ON, the background animation and scroll reveals render
-> static. Turn it off to preview the motion.
+Velite compila `/content` automáticamente al correr `dev` o `build`. Si un archivo tiene un error en el frontmatter, el build falla y dice qué campo está mal.
 
-### Scripts
+## Agregar un paper
 
-| Command           | Description                              |
-| ----------------- | ---------------------------------------- |
-| `bun run dev`     | Start the local dev server (hot reload)  |
-| `bun run build`   | Build the static site to `dist/`         |
-| `bun run preview` | Preview the production build locally      |
+1. Copia la plantilla: `cp content/research/_plantilla.mdx content/research/05-mi-paper.mdx`. Los archivos que empiezan con `_` se ignoran.
+2. Llena el frontmatter:
+   - `title`, `summary` y `authors`.
+   - `slug`: es la URL, `/investigacion/<slug>`, y tiene que ser única.
+   - `category`: `Evaluación`, `Eficiencia` o `Por definir`.
+   - `date`: `"AAAA-MM"`, o `""` si aún no tiene fecha. Un paper `publicado` necesita fecha.
+   - `status`: `publicado` tiene página propia. `proximamente` solo aparece en las listas, sin link y con el badge.
+   - `pdf` (opcional): URL del PDF; muestra el botón "Descargar PDF".
+3. Escribe el cuerpo. Cada sección empieza con `##` y aparece sola en el índice lateral. Puedes usar tablas de Markdown, `<Note label="…">…</Note>` y `<Caption>…</Caption>` para el pie de una tabla.
+4. Pon `draft: false` y corre `bun run dev` para revisarlo.
 
----
+El orden es: primero los papers con fecha (el más nuevo primero), después los que no tienen fecha, por nombre de archivo. Por eso los archivos llevan prefijo numérico.
 
-## Project structure
+## Ocultar o quitar un paper
 
-```
-src/
-├── config/
-│   └── site.ts            # name, contact, socials, nav, CTAs  ← edit content here
-├── styles/
-│   └── global.css         # design tokens (@theme), reveal/lenis CSS, keyframes
-├── layouts/
-│   └── Base.astro         # <head>/SEO + global animated background
-├── lib/
-│   └── sprites.ts         # pixel-art sprite bitmaps
-├── components/
-│   ├── ui/                # Button, Badge, Container (reusable primitives)
-│   ├── PixelField.astro   # canvas background animation (bouncing pixels)
-│   ├── PixelSprite.astro  # renders a sprite bitmap as crisp SVG
-│   ├── ScrollFX.astro     # scroll engine (Lenis + GSAP): reveal/count/draw/parallax
-│   ├── Nav / Hero / ClientLogos / Stats / Services /
-│   │   Integrations / Platform / UseCases / Team / CTA / Footer
-│   └── ...
-└── pages/
-    └── index.astro        # page composition (section order)
-```
+- **Ocultar:** pon `draft: true` en el frontmatter. Desaparece de todo el sitio, y si tenía página, esa URL da 404.
+- **Quitar:** borra el archivo `.mdx`.
 
----
+## Otros textos
 
-## Customizing
+- Productos: `content/products/*.mdx`.
+- Hero, Nosotros, links y correo: `content/site.ts`.
 
-Everything is centralized so common changes touch **one file**:
+Las páginas leen el contenido solo a través de `lib/content.ts`. Para cambiar a un CMS (p. ej. Sanity) se reemplaza ese archivo y `components/mdx/MdxContent.tsx`, sin tocar las páginas.
 
-- **Colors, fonts, radii** → `src/styles/global.css` (the `@theme` block).
-  Tokens are semantic (`accent`, `accent-soft`, `accent-deep`, `ink`, `base`…),
-  so swapping the whole palette means editing a handful of values. The background
-  animation reads these same tokens at runtime.
-- **Copy, links, email, socials, nav** → `src/config/site.ts`.
-- **Buttons / badges look** → `src/components/ui/`.
-- **Pixel sprites** → add a bitmap to `src/lib/sprites.ts` and render it with
-  `<PixelSprite rows={sprites.myThing} />`.
+## Publicar
 
-### Scroll effects (reusable via data-attributes)
+El sitio está listo para [Vercel](https://vercel.com) y no necesita variables de entorno:
 
-Handled by `ScrollFX.astro`. Add these attributes to any element:
+1. Importa el repo en Vercel. Detecta Next.js y Bun solo.
+2. Cada push a `main` publica a producción y cada pull request genera una vista previa.
 
-| Attribute                | Effect                                             |
-| ------------------------ | -------------------------------------------------- |
-| `data-reveal`            | Fades + rises into view (batched, staggered)       |
-| `data-count` `data-suffix` | Animated number counter                          |
-| `data-draw`              | SVG line "draws in" (needs `pathLength="1"`)        |
-| `data-parallax="-16"`    | Parallax translate on scroll (value = `yPercent`)  |
-
-All effects are bidirectional (reverse when scrolling back up) and disabled under
-Reduce Motion.
-
----
-
-## Deployment
-
-Static output (`dist/`) — deploys anywhere. Target is **Firebase Hosting**:
-
-```bash
-bun run build
-# firebase deploy   (once Firebase Hosting is configured)
-```
-
----
-
-## Roadmap / TODO
-
-- [ ] Bilingual EN/ES (i18n toggle)
-- [ ] Real client logos (SVG) in `ClientLogos`
-- [ ] Real team names / bios / photos in `Team`
-- [ ] Real scheduling link (Calendly/Cal.com) + Instagram URL in `site.ts`
-- [ ] Replace placeholder metric(s) flagged in code
-- [ ] Mobile nav (hamburger) + responsive polish
-- [ ] Firebase Hosting config + deploy
-
----
-
-© EigenCore. All rights reserved.
+El dominio canónico (`https://eigencore.ai`) está en `content/site.ts` y se usa para el sitemap, el canonical y Open Graph.

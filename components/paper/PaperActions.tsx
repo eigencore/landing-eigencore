@@ -35,19 +35,19 @@ export function PaperActions({ title, pdf, bibtex }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-wrap gap-2 xl:flex-col">
       {pdf && (
-        <Button href={pdf} variant="secondary" className="w-full">
+        <Button href={pdf} variant="secondary" className="xl:w-full">
           Descargar PDF
         </Button>
       )}
-      <Button variant="secondary" className="w-full" onClick={() => copy(bibtex, "Cita BibTeX copiada.")}>
+      <Button variant="secondary" className="xl:w-full" onClick={() => copy(bibtex, "Cita BibTeX copiada.")}>
         Citar
       </Button>
-      <Button variant="secondary" className="w-full" onClick={share}>
+      <Button variant="secondary" className="xl:w-full" onClick={share}>
         Compartir
       </Button>
-      <p role="status" className="min-h-[1.5em] text-meta">
+      <p role="status" className="min-h-[1.5em] basis-full text-meta">
         {status}
       </p>
     </div>

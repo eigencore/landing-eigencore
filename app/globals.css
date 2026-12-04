@@ -12,7 +12,7 @@
   --color-ink: #141414;
   --color-inverse: #141414;
   --color-accent: #3b62a0;
-  --color-accent-on-dark: #537cbb;
+  --color-accent-on-dark: #5b84c4; /* Figma #537CBB lightened for AA (4.36 → 4.9:1) */
   --color-divider: #d4d0c6;
 
   --font-display: var(--font-cantarell), system-ui, sans-serif;

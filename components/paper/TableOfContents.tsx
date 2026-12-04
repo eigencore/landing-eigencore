@@ -40,27 +40,47 @@ export function TableOfContents({ items }: Props) {
     };
   }, [items]);
 
+  const list = (
+    <ul className="flex flex-col gap-2">
+      {items.map((item) => {
+        const active = item.id === activeId;
+        return (
+          <li key={item.id}>
+            <a
+              href={`#${item.id}`}
+              aria-current={active ? "location" : undefined}
+              className={`text-meta hover:underline underline-offset-4 ${active ? "text-accent" : "text-ink"}`}
+            >
+              {item.title}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
-    <nav aria-labelledby="toc-title" className="flex flex-col gap-3">
-      <p id="toc-title" className="text-eyebrow text-accent">
-        Contenido
-      </p>
-      <ul className="flex flex-col gap-2">
-        {items.map((item) => {
-          const active = item.id === activeId;
-          return (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                aria-current={active ? "location" : undefined}
-                className={`text-meta hover:underline underline-offset-4 ${active ? "text-accent" : "text-ink"}`}
-              >
-                {item.title}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <>
+      {/* Mobile: collapsible index above the article. */}
+      <details
+        // Close the index after jumping to a section.
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) e.currentTarget.open = false;
+        }}
+        className="rounded-card bg-surface p-[17px] shadow-[inset_0_0_0_1px_var(--color-divider)] md:hidden">
+        <summary className="cursor-pointer text-eyebrow text-accent">Contenido</summary>
+        <nav aria-label="Contenido" className="pt-3">
+          {list}
+        </nav>
+      </details>
+
+      {/* Tablet and desktop: sticky index. */}
+      <nav aria-labelledby="toc-title" className="hidden flex-col gap-3 md:flex">
+        <p id="toc-title" className="text-eyebrow text-accent">
+          Contenido
+        </p>
+        {list}
+      </nav>
+    </>
   );
 }

@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { hero, site } from "@/content/site";
 import { cantarell, catamaran } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "EigenCore", template: "%s · EigenCore" },
-  description: "Investigación y productos de IA para todos.",
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} · ${site.description}`, template: `%s · ${site.name}` },
+  description: hero.lead,
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: site.name,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

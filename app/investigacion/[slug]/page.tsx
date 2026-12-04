@@ -21,7 +21,23 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paper = getPaper((await params).slug);
   if (!paper) return {};
-  return { title: paper.title, description: paper.summary };
+  const path = `/investigacion/${paper.slug}`;
+  return {
+    title: paper.title,
+    description: paper.summary,
+    authors: paper.authors.map((name) => ({ name })),
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: site.name,
+      locale: "es_MX",
+      title: paper.title,
+      description: paper.summary,
+      url: path,
+      publishedTime: paper.date,
+      authors: paper.authors,
+    },
+  };
 }
 
 export default async function PaperPage({ params }: Props) {
@@ -31,7 +47,7 @@ export default async function PaperPage({ params }: Props) {
   const url = `${site.url}/investigacion/${paper.slug}`;
 
   return (
-    <main id="contenido" className="container-site flex flex-col gap-12 py-24">
+    <main id="contenido" className="container-site flex flex-col gap-12 py-16 md:py-24">
       <header className="grid-site">
         <div className="flex flex-col gap-6 md:col-span-8 xl:col-span-9">
           <Link href="/investigacion" className="self-start pb-6 text-body font-medium hover:underline underline-offset-4">
@@ -42,14 +58,12 @@ export default async function PaperPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="grid-site items-start gap-y-12 border-t border-divider pt-12">
-        <aside className="sticky top-8 md:col-span-2 xl:col-span-3">
-          <TableOfContents items={paper.toc} />
-        </aside>
-        <article className="md:col-span-4 xl:col-span-7">
-          <MdxContent code={paper.body} toc={paper.toc} />
-        </article>
-        <aside aria-label="Detalles del paper" className="flex flex-col gap-6 md:col-span-2">
+      {/* Sidebar comes first in the DOM: below the title on mobile/tablet, right column on desktop. */}
+      <div className="grid-site items-start gap-y-8 border-t border-divider pt-12">
+        <aside
+          aria-label="Detalles del paper"
+          className="flex flex-wrap items-start gap-x-12 gap-y-6 md:col-span-8 xl:order-3 xl:col-span-2 xl:flex-col"
+        >
           {paper.date && (
             <dl className="flex flex-col gap-1">
               <dt className="text-eyebrow text-accent">Fecha</dt>
@@ -62,8 +76,16 @@ export default async function PaperPage({ params }: Props) {
               <dd className="text-meta">{paper.authors.join(", ")}</dd>
             </dl>
           )}
-          <PaperActions title={paper.title} pdf={paper.pdf} bibtex={toBibtex(paper, url)} />
+          <div className="basis-full xl:basis-auto xl:self-stretch">
+            <PaperActions title={paper.title} pdf={paper.pdf} bibtex={toBibtex(paper, url)} />
+          </div>
         </aside>
+        <div className="md:sticky md:top-8 md:col-span-2 xl:order-1 xl:col-span-3">
+          <TableOfContents items={paper.toc} />
+        </div>
+        <article className="md:col-span-6 xl:order-2 xl:col-span-7">
+          <MdxContent code={paper.body} toc={paper.toc} />
+        </article>
       </div>
     </main>
   );

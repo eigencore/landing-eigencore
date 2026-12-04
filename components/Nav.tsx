@@ -5,7 +5,7 @@ import { NavLinks } from "./NavLinks";
 
 export function Nav() {
   return (
-    <header className="border-b border-divider">
+    <header className="relative border-b border-divider">
       <nav
         aria-label="Principal"
         className="container-site flex items-center justify-between gap-6 py-6"
