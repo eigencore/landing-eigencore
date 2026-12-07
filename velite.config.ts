@@ -36,6 +36,7 @@ const products = defineCollection({
     title: s.string(),
     summary: s.string(),
     status: s.enum(["publicado", "proximamente"]),
+    cta: s.object({ label: s.string(), href: s.string() }).optional(),
     path: s.path(),
   }),
 });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "inverse";
 
 type Props = {
   variant?: Variant;
@@ -22,6 +22,9 @@ const variants: Record<Variant, string> = {
     "text-ink shadow-[inset_0_0_0_1px_var(--color-ink)] hover:bg-ink/5 disabled:hover:bg-transparent",
 };
 
+  // For dark surfaces (product cards).
+  inverse:
+    "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-surface)] hover:bg-accent-on-dark hover:shadow-[inset_0_0_0_1px_var(--color-accent-on-dark)]",
 export function Button({ variant = "primary", children, className = "", ...rest }: Props) {
   const classes = `${base} ${variants[variant]} ${className}`;
 
