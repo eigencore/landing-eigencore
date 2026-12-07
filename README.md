@@ -49,4 +49,4 @@ El sitio está listo para [Vercel](https://vercel.com) y no necesita variables d
 1. Importa el repo en Vercel. Detecta Next.js y Bun solo.
 2. Cada push a `main` publica a producción y cada pull request genera una vista previa.
 
-El dominio canónico (`https://eigencore.ai`) está en `content/site.ts` y se usa para el sitemap, el canonical y Open Graph.
+El dominio canónico (`https://www.eigencore.ai`, al que `eigencore.ai` redirige) está en `content/site.ts` y se usa para el sitemap, el canonical y Open Graph.
