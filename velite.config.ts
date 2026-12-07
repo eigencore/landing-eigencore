@@ -8,7 +8,7 @@ const research = defineCollection({
     .object({
       title: s.string(),
       slug: s.slug("research"),
-      category: s.enum(["Evaluación", "Eficiencia", "Por definir"]),
+      category: s.enum(["Evaluación", "Eficiencia", "Modelos", "Por definir"]),
       date: s
         .string()
         .regex(/^(\d{4}-(0[1-9]|1[0-2]))?$/, 'Usa "AAAA-MM" (p. ej. "2026-12") o déjalo vacío')

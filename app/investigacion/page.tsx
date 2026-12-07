@@ -16,6 +16,7 @@ const FILTERS: { key?: string; label: string; category?: Category }[] = [
   { label: "Todo" },
   { key: "evaluacion", label: "Evaluación", category: "Evaluación" },
   { key: "eficiencia", label: "Eficiencia", category: "Eficiencia" },
+  { key: "modelos", label: "Modelos", category: "Modelos" },
 ];
 
 type Props = { searchParams: Promise<{ categoria?: string | string[] }> };

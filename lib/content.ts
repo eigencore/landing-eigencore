@@ -4,7 +4,7 @@
  */
 import { research as allPapers, products as allProducts } from "#site/content";
 
-export type Category = "Evaluación" | "Eficiencia" | "Por definir";
+export type Category = "Evaluación" | "Eficiencia" | "Modelos" | "Por definir";
 
 export type TocItem = { title: string; id: string };
 
