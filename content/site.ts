@@ -1,7 +1,7 @@
 // Site-wide copy and links.
 export const site = {
   name: "EigenCore",
-  url: "https://eigencore.ai",
+  url: "https://www.eigencore.ai",
   description: "Investigación y productos de IA para todos.",
   email: "hello@eigencore.ai",
   instagram: "https://www.instagram.com/eigen.core/",
