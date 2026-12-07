@@ -6,6 +6,8 @@ type Props = {
   variant?: Variant;
   children: React.ReactNode;
   className?: string;
+  "aria-expanded"?: boolean;
+  "aria-controls"?: string;
 } & (
   | { href: string; onClick?: never; disabled?: never }
   | { href?: never; onClick?: () => void; disabled?: boolean }
@@ -20,11 +22,11 @@ const variants: Record<Variant, string> = {
     "bg-ink text-bg shadow-[inset_0_0_0_1px_var(--color-ink)] hover:bg-accent hover:shadow-[inset_0_0_0_1px_var(--color-accent)]",
   secondary:
     "text-ink shadow-[inset_0_0_0_1px_var(--color-ink)] hover:bg-ink/5 disabled:hover:bg-transparent",
-};
-
   // For dark surfaces (product cards).
   inverse:
     "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-surface)] hover:bg-accent-on-dark hover:shadow-[inset_0_0_0_1px_var(--color-accent-on-dark)]",
+};
+
 export function Button({ variant = "primary", children, className = "", ...rest }: Props) {
   const classes = `${base} ${variants[variant]} ${className}`;
 
@@ -42,7 +44,14 @@ export function Button({ variant = "primary", children, className = "", ...rest 
   }
 
   return (
-    <button type="button" onClick={rest.onClick} disabled={rest.disabled} className={classes}>
+    <button
+      type="button"
+      onClick={rest.onClick}
+      disabled={rest.disabled}
+      aria-expanded={rest["aria-expanded"]}
+      aria-controls={rest["aria-controls"]}
+      className={classes}
+    >
       {children}
     </button>
   );
