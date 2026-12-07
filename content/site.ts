@@ -9,19 +9,20 @@ export const site = {
 
 export const hero = {
   title: "Investigación y productos de IA para todos.",
-  lead: "Entrenamos nuestros propios modelos y publicamos lo que aprendemos.",
-  primaryCta: { label: "Leer la investigación", href: "/investigacion" },
+  lead: "Un laboratorio de IA que construye para todos, para que la tecnología sea de quien la usa y no de quien la controla.",
+  primaryCta: { label: "Ver nuestro trabajo", href: "/investigacion" },
   secondaryCta: { label: "Chat · próximamente" },
 };
 
-export const productsIntro = "[Texto de Max]";
+export const productsIntro =
+  "Los modelos que entrenamos y los que servimos, listos para usar: por API si construyes, por chat si no. Y agentes que ya trabajan dentro de tu empresa.";
 
 export const about = {
   title: "Nosotros",
   points: [
-    { number: "01", text: "[Texto de Max]" },
-    { number: "02", text: "[Texto de Max]" },
-    { number: "03", text: "[Texto de Max]" },
+    { number: "01", text: "Construimos en abierto. Nuestros modelos son para que cualquiera los use, los revise y los mejore." },
+    { number: "02", text: "Pensamos desde el contexto LATAM. Entrenamos y servimos modelos pensados para tus problemas reales." },
+    { number: "03", text: "Llegamos a producción. Nuestro trabajo ya opera en empresas reales, no solo en un laboratorio." },
   ],
 };
 
