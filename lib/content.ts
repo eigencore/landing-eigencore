@@ -4,7 +4,7 @@
  */
 import { research as allPapers, products as allProducts } from "#site/content";
 
-export type Category = "Evaluación" | "Eficiencia" | "Por definir";
+export type Category = "Evaluación" | "Eficiencia" | "Modelos" | "Por definir";
 
 export type TocItem = { title: string; id: string };
 
@@ -25,6 +25,7 @@ export type Product = {
   title: string;
   summary: string;
   status: "publicado" | "proximamente";
+  cta?: { label: string; href: string };
 };
 
 /** Only published papers have their own page. */
@@ -74,5 +75,5 @@ export function getPaperSlugs(): string[] {
 export function getProducts(): Product[] {
   return [...allProducts]
     .sort((a, b) => a.path.localeCompare(b.path))
-    .map(({ title, summary, status }) => ({ title, summary, status }));
+    .map(({ title, summary, status, cta }) => ({ title, summary, status, cta }));
 }

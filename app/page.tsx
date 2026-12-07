@@ -66,6 +66,7 @@ export default function Home() {
                   title={product.title}
                   summary={product.summary}
                   comingSoon={product.status === "proximamente"}
+                  cta={product.cta}
                 />
               </li>
             ))}

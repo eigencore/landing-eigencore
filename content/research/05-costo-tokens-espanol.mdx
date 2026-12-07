@@ -1,0 +1,109 @@
+---
+title: "El costo en tokens del español en modelos abiertos y cerrados"
+slug: costo-tokens-espanol
+category: Eficiencia
+date: "2026-12"
+status: publicado
+summary: "El español requiere entre 26% y 57% más tokens que el inglés en 14 grupos de tokenizers de modelos abiertos y cerrados, medido con frases paralelas y con texto web."
+authors: ["Maximiliano Galindo"]
+draft: false
+---
+
+## Resumen
+
+El español requiere entre 26% y 57% más tokens que el inglés en los tokenizers de modelos abiertos y cerrados. Medimos 14 grupos de tokenizers (Gemma, Llama, Mistral, Qwen, DeepSeek, OpenAI y Claude) sobre 1012 frases paralelas y sobre texto web en español.
+
+Los tokenizers con vocabularios de 200 mil tokens o más quedan cerca de +30%. El tokenizer de Claude Opus 5.5 usa 73% más tokens que o200k de OpenAI sobre las mismas frases en español, y 2.35 tokens por palabra. Con texto web el orden de los tokenizers se mantiene.
+
+Un tokenizer parte el texto en tokens, y el número de tokens determina cuánto contexto ocupa un texto y cuánto tarda en procesarse. Para quien construye o usa modelos en español, esa razón es un dato de entrada. Este estudio la mide con el mismo procedimiento para todos los tokenizers.
+
+## Método
+
+**Corpus paralelo.** Se usa el conjunto devtest de FLORES+: 1012 frases en inglés con su traducción al español. Como el contenido es el mismo en ambos idiomas, el cociente de tokens (ES/EN) aísla el costo del idioma del costo del tema.
+
+**Corpus web.** Para contrastar el resultado sobre texto no traducido se usan los primeros 200 documentos de FineWeb-2 (spa_Latn), truncados a 2000 caracteres. Como este corpus solo contiene español, entrega tokens por palabra y bytes por token, no el cociente ES/EN.
+
+**Tokenizers abiertos y de OpenAI.** El conteo es local, con `transformers` y `tiktoken` y sin tokens especiales. Gemma 2, Llama 3.1 y Llama 4 se cargan desde copias públicas de unsloth, porque los repositorios oficiales requieren aceptar una licencia (ver Alcance y validez).
+
+**Claude.** Anthropic no publica su tokenizer, de modo que el conteo se obtiene del endpoint `count_tokens` de su API, con una llamada por texto. El endpoint incluye tokens de formato del mensaje: se descuenta ese overhead restando el conteo de un mensaje con un punto y sumando un token, bajo el supuesto de que el punto equivale a un token. El overhead va de 7 a 12 tokens según el modelo.
+
+Se midieron cuatro modelos de Claude, que resultan en dos tokenizers: uno compartido por Opus 5.5 y Fable 5.2, y otro compartido por Sonnet 4.6 y Haiku 4.5. Una prueba con una sola frase indica que Opus 4.7, Opus 4.8, Sonnet 5 y Fable 5.1 usan el primero, y que Opus 4.6 usa el segundo; estas versiones no se midieron sobre el corpus completo.
+
+## Resultados
+
+![Tokens extra del español frente al inglés por tokenizer, de +26% a +57%](/research/costo-tokens-espanol/1_sobrecosto_espanol.png)
+
+<Caption>Figura 1. Tokens extra del español frente al inglés sobre 1012 frases paralelas (FLORES+ devtest).</Caption>
+
+Mistral Large 4 y Gemma 2 son los más eficientes (+26%). Mistral v0.3, con 32 mil tokens de vocabulario, es el menos eficiente (+57%). Entre los dos extremos, Gemma 4, Llama 4, Mistral Medium 3.5, o200k de OpenAI y Qwen 3.5 en adelante quedan entre +30% y +32%.
+
+| Tokenizer | Acceso | Vocabulario | ES/EN | Tok/palabra ES (FLORES+) | Tok/palabra ES (FineWeb-2) |
+| --- | --- | --- | --- | --- | --- |
+| Mistral Large 4 | abierto | 204,800 | 1.26 | 1.34 | 1.37 |
+| Gemma 2 | abierto | 256,000 | 1.26 | 1.31 | 1.36 |
+| Gemma 4 | abierto | 262,144 | 1.30 | 1.35 | 1.40 |
+| Llama 4 | abierto | 201,135 | 1.30 | 1.34 | 1.37 |
+| Mistral Medium 3.5 | abierto | 131,072 | 1.32 | 1.40 | 1.45 |
+| OpenAI o200k (GPT-4o a 5.5) | cerrado | 200,019 | 1.32 | 1.36 | 1.37 |
+| Qwen 3.5 / 3.6 / 3.8 | abierto | 248,077 | 1.32 | 1.40 | 1.43 |
+| Claude Opus 5.5 / Fable 5.2 | cerrado | no publicado | 1.46 | 2.35 | 2.45 |
+| DeepSeek V3 / V4.1 | abierto | 128,815 / 129,280 | 1.49 | 1.55 | 1.57 |
+| Qwen 2.5 / 3 | abierto | 151,665 / 151,669 | 1.52 | 1.61 | 1.62 |
+| Llama 3.1 | abierto | 128,256 | 1.54 | 1.60 | 1.61 |
+| OpenAI cl100k (GPT-4) | cerrado | 100,277 | 1.54 | 1.61 | 1.61 |
+| Claude Sonnet 4.6 / Haiku 4.5 | cerrado | no publicado | 1.56 | 1.72 | 1.81 |
+| Mistral v0.3 | abierto | 32,768 | 1.57 | 1.81 | 1.87 |
+
+<Caption>Tabla 1. Resultados por tokenizer. Los modelos que comparten tokenizer aparecen en una sola fila.</Caption>
+
+Qwen 3.5 usa 13% menos tokens en español que Qwen 3 (36,388 contra 42,017), con casi los mismos tokens en inglés (27,530 contra 27,621). Mistral Medium 3.5 iguala a Qwen 3.5 en tokens por palabra (1.40) con 131 mil tokens de vocabulario contra 248 mil.
+
+![Tokens totales en español por tokenizer, de 34.2 mil a 61.4 mil](/research/costo-tokens-espanol/2_tokens_espanol.png)
+
+<Caption>Figura 2. Tokens totales para las 1012 frases en español.</Caption>
+
+Claude usa más tokens que los demás en ambos idiomas, y el tokenizer cambió entre generaciones. Opus 5.5 y Fable 5.2 usan 61,361 tokens en español y 41,916 en inglés. Sonnet 4.6 y Haiku 4.5 usan 44,925 y 28,885. Contra o200k de OpenAI (35,379 y 26,873), eso es +73% y +56% para la generación nueva, y +27% y +7% para la anterior. El cociente ES/EN de la generación nueva (1.46) es menor que el de la anterior (1.56), porque el aumento de tokens en inglés fue mayor que en español.
+
+![Vocabulario contra tokens extra en español](/research/costo-tokens-espanol/3_vocabulario.png)
+
+<Caption>Figura 3. Tamaño del vocabulario y tokens extra en español. Claude no publica el tamaño de su vocabulario.</Caption>
+
+Los tokenizers con 200 mil tokens o más de vocabulario son los de menor costo, salvo Qwen 3.5 en adelante, que con 248 mil queda en +32%. Mistral Medium 3.5 muestra que un vocabulario de 131 mil puede llegar al mismo nivel, de modo que el tamaño es un factor y no el único.
+
+![Tokens por palabra en español sobre FLORES+ y FineWeb-2](/research/costo-tokens-espanol/4_flores_vs_fineweb.png)
+
+<Caption>Figura 4. Tokens por palabra en español sobre frases traducidas y sobre texto web.</Caption>
+
+Sobre texto web, todos los tokenizers usan entre 0% y 5% más tokens por palabra que sobre frases traducidas. El orden se mantiene, salvo reacomodos de menos de 0.03 entre Llama 4, Gemma 4 y o200k. Claude Opus 5.5 usa 2.45 tokens por palabra y comprime 2.5 bytes por token, contra 4.5 de Gemma 2.
+
+## Alcance y validez
+
+**Qué mide.** El estudio mide tokens, no precio, latencia ni calidad de respuesta. Cada proveedor cobra distinto por token y un tokenizer menos eficiente puede compensarse por otras vías; a su vez, un tokenizer eficiente no implica un modelo mejor en español.
+
+**Validez de los corpus.** FLORES+ es texto traducido, formal y de dominios acotados, de modo que los resultados describen ese registro y no cubren chat, código ni vocabulario técnico. El corpus web es una muestra de conveniencia (los primeros 200 documentos de un stream, truncados a 2000 caracteres) y se usa para contrastar el orden de los tokenizers, no para estimar niveles absolutos. Tokens por palabra toma los espacios como separador, por lo que la comparación entre idiomas se apoya en el cociente ES/EN.
+
+**Validez del conteo.** El conteo de Claude depende de la corrección de overhead descrita en el método. El supuesto de que el punto equivale a un token no se validó contra un tokenizer propio, que no existe públicamente. Las versiones de Claude no medidas se infieren de una prueba con una frase. Gemma 2, Llama 3.1 y Llama 4 se cargaron desde copias de unsloth, sin comparación byte a byte con los originales.
+
+## Declaración de conflicto de interés
+
+EigenCore planea ofrecer servicios de inferencia con algunos de los modelos evaluados. Medimos todos los tokenizers con el mismo procedimiento y publicamos el código y los datos.
+
+## Reproducibilidad
+
+El código (`main.py` para la medición y `charts.py` para las gráficas) y los resultados (`resultados_tokenizers.csv`) están en [github.com/eigencore/tokenizer-fertility](https://github.com/eigencore/tokenizer-fertility). Para repetir la medición con Claude se necesita una clave de API de Anthropic. El conteo de tokens de la API no genera texto.
+
+## Referencias
+
+Anthropic. (s. f.). *Token counting*. Claude Platform Docs. [platform.claude.com/docs/en/build-with-claude/token-counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+
+Goyal, N., Gao, C., Chaudhary, V., Chen, P.-J., Wenzek, G., Ju, D., Krishnan, S., Ranzato, M., Guzmán, F. y Fan, A. (2022). The Flores-101 evaluation benchmark for low-resource and multilingual machine translation. *Transactions of the Association for Computational Linguistics*, 10.
+
+Hugging Face. (s. f.). *Transformers* [Software]. [github.com/huggingface/transformers](https://github.com/huggingface/transformers)
+
+NLLB Team, Costa-jussà, M. R., Cross, J., Çelebi, O., Elbayad, M., Heafield, K., et al. (2024). Scaling neural machine translation to 200 languages. *Nature*, 630(8018), 841–846. [doi.org/10.1038/s41586-024-07335-x](https://doi.org/10.1038/s41586-024-07335-x)
+
+OpenAI. (s. f.). *tiktoken* [Software]. [github.com/openai/tiktoken](https://github.com/openai/tiktoken)
+
+Open Language Data Initiative. (s. f.). *FLORES+* [Conjunto de datos, CC BY-SA 4.0]. Hugging Face. [huggingface.co/datasets/openlanguagedata/flores_plus](https://huggingface.co/datasets/openlanguagedata/flores_plus)
+
+Penedo, G., Kydlíček, H., Sabolčec, V., Messmer, B., Foroutan, N., Kargaran, A. H., Raffel, C., Jaggi, M., Von Werra, L. y Wolf, T. (2025). FineWeb2: One pipeline to scale them all — Adapting pre-training data processing to every language. *arXiv*:2506.20920. [arxiv.org/abs/2506.20920](https://arxiv.org/abs/2506.20920)
